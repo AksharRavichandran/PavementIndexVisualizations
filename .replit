@@ -1,0 +1,24 @@
+modules = ["nodejs-18", "web", "postgresql-16"]
+run = "npm run dev"
+hidden = [".config", ".git", "generated-icon.png", "node_modules", "dist"]
+
+[nix]
+channel = "stable-24_05"
+
+[[ports]]
+localPort = 5001
+externalPort = 80
+
+[[ports]]
+localPort = 5000
+externalPort = 3000
+
+[env]
+PORT = "5001"
+
+[deployment]
+deploymentTarget = "static"
+build = ["npm", "run", "build"]
+publicDir = "dist/public"
+
+; Workflows removed to avoid double-starting client and server.
